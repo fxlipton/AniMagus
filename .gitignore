@@ -1,0 +1,12 @@
+*.yml
+frontend/node_modules/
+frontend/.env
+backend/secret.py
+scraper/secret.py
+**/__pycache__
+backend/anime.csv
+backend/rating.csv
+backend/Dockerfile
+frontend/Dockerfile
+scraper/Dockerfile
+scraper/logs

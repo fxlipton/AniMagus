@@ -1,0 +1,100 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-midnight text-blush font-body;
+    background: linear-gradient(135deg, #050404 0%, #2e1c2b 50%, #050404 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-deep-plum/30 backdrop-blur-xl border border-slate-blue/20 rounded-2xl;
+    box-shadow: 0 8px 32px rgba(46, 28, 43, 0.3);
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-sunset to-slate-blue bg-clip-text text-transparent;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-deep-plum/50 border border-slate-blue/30 rounded-xl text-blush placeholder-slate-blue/60 focus:border-sunset focus:ring-2 focus:ring-sunset/20 transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply w-full py-3 px-6 bg-gradient-to-r from-sunset to-slate-blue text-midnight font-semibold rounded-xl transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-sunset/25 focus:outline-none focus:ring-2 focus:ring-sunset/50 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply w-full py-3 px-6 bg-transparent border-2 border-slate-blue text-slate-blue font-semibold rounded-xl transform transition-all duration-300 hover:bg-slate-blue hover:text-midnight hover:scale-105 focus:outline-none focus:ring-2 focus:ring-slate-blue/50 active:scale-95;
+  }
+
+  .floating-shape {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(224, 142, 69, 0.1) 0%, rgba(122, 130, 171, 0.05) 70%);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .error-message {
+    @apply text-red-400 text-sm mt-1 animate-fade-in;
+  }
+
+  .success-message {
+    @apply text-green-400 text-sm mt-1 animate-fade-in;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .backdrop-blur-xl {
+    backdrop-filter: blur(20px);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(46, 28, 43, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(122, 130, 171, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(224, 142, 69, 0.5);
+}
+
+.spinner {
+  border: 3px solid rgba(122, 130, 171, 0.3);
+  border-top: 3px solid #e08e45;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
